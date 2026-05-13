@@ -83,16 +83,19 @@ export function NowPlayingView() {
       )}
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black via-black/70 to-transparent" />
 
-      <header className="flex shrink-0 items-center justify-between px-5 py-4">
+      <header
+        className="flex shrink-0 items-center justify-between gap-2 px-4 py-3 sm:px-5 sm:py-4"
+        style={{ paddingTop: "max(0.75rem, env(safe-area-inset-top))" }}
+      >
         <Link
           href="/"
           aria-label="Close now playing"
           title="Close"
-          className="grid h-9 w-9 place-items-center rounded-full bg-black/40 text-foreground transition-colors hover:bg-black/60"
+          className="grid h-10 w-10 place-items-center rounded-full bg-black/40 text-foreground transition-colors hover:bg-black/60 active:bg-black/60"
         >
           <ChevronDown className="h-5 w-5" />
         </Link>
-        <div className="text-center">
+        <div className="hidden min-w-0 flex-1 text-center sm:block">
           <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted">
             Now playing
           </p>
@@ -100,7 +103,7 @@ export function NowPlayingView() {
             {song?.album ?? "—"}
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2">
           <button
             type="button"
             onClick={handleShare}
@@ -108,7 +111,7 @@ export function NowPlayingView() {
             aria-label="Copy song link"
             title={copied ? "Link copied" : "Copy link"}
             className={cn(
-              "grid h-9 w-9 place-items-center rounded-full bg-black/40 text-foreground transition-colors hover:bg-black/60 disabled:opacity-50",
+              "grid h-10 w-10 place-items-center rounded-full bg-black/40 text-foreground transition-colors hover:bg-black/60 active:bg-black/60 disabled:opacity-50",
               copied && "text-accent",
             )}
           >
@@ -125,7 +128,7 @@ export function NowPlayingView() {
             aria-label={lyricsOpen ? "Hide lyrics" : "Show lyrics"}
             title={lyricsOpen ? "Hide lyrics" : "Show lyrics"}
             className={cn(
-              "grid h-9 w-9 place-items-center rounded-full bg-black/40 text-foreground transition-colors hover:bg-black/60",
+              "grid h-10 w-10 place-items-center rounded-full bg-black/40 text-foreground transition-colors hover:bg-black/60 active:bg-black/60",
               lyricsOpen && "text-accent",
             )}
           >
@@ -136,7 +139,7 @@ export function NowPlayingView() {
             onClick={openQueue}
             aria-label="Open queue"
             title="Open queue"
-            className="grid h-9 w-9 place-items-center rounded-full bg-black/40 text-foreground transition-colors hover:bg-black/60"
+            className="grid h-10 w-10 place-items-center rounded-full bg-black/40 text-foreground transition-colors hover:bg-black/60 active:bg-black/60"
           >
             <ListMusic className="h-5 w-5" />
           </button>
@@ -158,12 +161,15 @@ export function NowPlayingView() {
           cycleRepeat={cycleRepeat}
         />
       ) : (
-        <div className="flex min-h-0 flex-1 items-center justify-center px-4 pb-6 sm:px-8 lg:px-12 lg:pb-10">
-          <div className="grid w-full max-w-[1200px] gap-8 lg:grid-cols-2 lg:items-center lg:gap-14">
+        <div
+          className="flex min-h-0 flex-1 items-start justify-center overflow-y-auto px-4 pb-6 sm:px-8 lg:items-center lg:px-12 lg:pb-10"
+          style={{ paddingBottom: "max(1.5rem, env(safe-area-inset-bottom))" }}
+        >
+          <div className="grid w-full max-w-[1200px] gap-6 lg:grid-cols-2 lg:items-center lg:gap-14">
             <section className="flex min-h-0 items-center justify-center lg:justify-end">
               <div
                 className={cn(
-                  "relative aspect-square w-full max-w-[min(62vh,460px)] transition-transform duration-500",
+                  "relative aspect-square w-full max-w-[min(46vh,360px)] transition-transform duration-500 lg:max-w-[min(62vh,460px)]",
                   isPlaying ? "scale-100" : "scale-[0.96]",
                 )}
               >
@@ -197,13 +203,13 @@ export function NowPlayingView() {
               </div>
             </section>
 
-            <section className="flex w-full max-w-[480px] flex-col gap-6 justify-self-center lg:justify-self-start">
+            <section className="flex w-full max-w-[480px] flex-col gap-5 justify-self-center sm:gap-6 lg:justify-self-start">
               <div className="flex items-start justify-between gap-4">
                 <div className="min-w-0">
-                  <h1 className="truncate font-display text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl">
+                  <h1 className="truncate font-display text-2xl font-semibold tracking-tight sm:text-4xl lg:text-5xl">
                     {song?.title ?? "Pick a track"}
                   </h1>
-                  <p className="mt-2 truncate text-base text-muted-strong">
+                  <p className="mt-1.5 truncate text-sm text-muted-strong sm:mt-2 sm:text-base">
                     {song?.artist ?? "Tap any song or playlist to start"}
                   </p>
                 </div>
@@ -370,7 +376,10 @@ function LyricsLayout({
       <div className="flex min-h-0 flex-1 justify-center">
         <LyricsView className="w-full max-w-[760px] px-2 sm:px-6" />
       </div>
-      <div className="mx-auto flex w-full max-w-[920px] shrink-0 flex-col gap-3 pb-6 pt-2 sm:pb-10">
+      <div
+        className="mx-auto flex w-full max-w-[920px] shrink-0 flex-col gap-3 pb-4 pt-2 sm:pb-10"
+        style={{ paddingBottom: "max(1rem, env(safe-area-inset-bottom))" }}
+      >
         <div className="flex items-center gap-3">
           <div className="h-12 w-12 shrink-0 sm:h-14 sm:w-14">
             {song ? (

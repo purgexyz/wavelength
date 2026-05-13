@@ -39,6 +39,18 @@ body {
   font-feature-settings: "ss01", "cv11";
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  /* Prevent the iOS rubber-band white flash and inertia overlap. */
+  overscroll-behavior-y: none;
+}
+
+/* Disable tap highlight + improve touch responsiveness. */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+button,
+a,
+[role="button"] {
+  touch-action: manipulation;
 }
 
 .font-display {
@@ -150,6 +162,20 @@ input[type="range"].slider:focus::-moz-range-thumb {
 }
 input[type="range"].slider:hover::-moz-range-progress {
   background: var(--accent);
+}
+
+/* Touch devices: make the slider tappable and always show the thumb. */
+@media (pointer: coarse) {
+  input[type="range"].slider {
+    height: 24px;
+  }
+  input[type="range"].slider::-webkit-slider-thumb,
+  input[type="range"].slider::-moz-range-thumb {
+    opacity: 1;
+    width: 14px;
+    height: 14px;
+    margin-top: -5px;
+  }
 }
 
 /* Smooth fade-in for hydrated content */

@@ -100,7 +100,7 @@ export function SongRow({
         {song.album}
       </p>
 
-      <div className="pointer-events-auto relative z-10 opacity-0 transition-opacity duration-150 group-hover:opacity-100 focus-within:opacity-100">
+      <div className="pointer-events-auto relative z-10 transition-opacity duration-150 md:opacity-0 md:group-hover:opacity-100 md:focus-within:opacity-100">
         <LikeButton song={song} size="sm" bare />
       </div>
 

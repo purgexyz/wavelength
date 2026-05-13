@@ -49,9 +49,11 @@ export function SongCard({ song, queue }: SongCardProps) {
         <span
           aria-hidden
           className={cn(
-            "absolute bottom-2 right-2 grid h-10 w-10 translate-y-2 place-items-center rounded-full bg-accent text-black opacity-0 shadow-[0_8px_24px_-12px_rgba(29,185,84,0.7)] transition-all duration-200",
-            "group-hover:translate-y-0 group-hover:opacity-100",
-            isCurrent && "translate-y-0 opacity-100",
+            "absolute bottom-2 right-2 grid h-10 w-10 place-items-center rounded-full bg-accent text-black shadow-[0_8px_24px_-12px_rgba(29,185,84,0.7)] transition-all duration-200",
+            // On touch devices the play affordance is always visible; on
+            // hover-capable devices it slides up on hover.
+            "translate-y-0 opacity-100 md:translate-y-2 md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100",
+            isCurrent && "md:translate-y-0 md:opacity-100",
           )}
         >
           {showPlaying ? (
@@ -60,7 +62,7 @@ export function SongCard({ song, queue }: SongCardProps) {
             <Play className="h-5 w-5 translate-x-[1px] fill-current" />
           )}
         </span>
-        <div className="pointer-events-auto absolute left-2 top-2 z-10 opacity-0 transition-opacity duration-200 group-hover:opacity-100 focus-within:opacity-100">
+        <div className="pointer-events-auto absolute left-2 top-2 z-10 opacity-100 transition-opacity duration-200 md:opacity-0 md:group-hover:opacity-100 md:focus-within:opacity-100">
           <LikeButton song={song} size="sm" />
         </div>
       </div>

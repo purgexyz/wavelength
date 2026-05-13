@@ -118,7 +118,10 @@ function QueueContents() {
         </div>
       </header>
 
-      <div className="flex-1 overflow-y-auto p-3">
+      <div
+        className="flex-1 overflow-y-auto p-3"
+        style={{ paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))" }}
+      >
         {current && (
           <section className="mb-4">
             <p className="px-1 pb-2 text-[11px] font-semibold uppercase tracking-wider text-muted">
@@ -343,7 +346,7 @@ function QueueRow({ song, index, isCurrent, draggable }: QueueRowProps) {
         </div>
       </button>
 
-      <div className="flex items-center gap-1 opacity-0 transition-opacity group-hover/queue-row:opacity-100 focus-within:opacity-100">
+      <div className="flex items-center gap-1 transition-opacity md:opacity-0 md:group-hover/queue-row:opacity-100 md:focus-within:opacity-100">
         <LikeButton song={song} size="sm" bare />
         {!isCurrent && (
           <button
@@ -351,9 +354,9 @@ function QueueRow({ song, index, isCurrent, draggable }: QueueRowProps) {
             onClick={() => removeFromQueue(song.id)}
             aria-label={`Remove ${song.title} from queue`}
             title="Remove from queue"
-            className="grid h-7 w-7 place-items-center rounded-full text-muted transition-colors hover:bg-surface-hover hover:text-foreground"
+            className="grid h-8 w-8 place-items-center rounded-full text-muted transition-colors hover:bg-surface-hover hover:text-foreground"
           >
-            <X className="h-3.5 w-3.5" />
+            <X className="h-4 w-4" />
           </button>
         )}
       </div>
@@ -392,24 +395,24 @@ function HistoryRow({ song }: { song: Song }) {
           {song.artist} · {formatTime(song.duration)}
         </p>
       </button>
-      <div className="flex items-center gap-1 opacity-0 transition-opacity group-hover/history-row:opacity-100 focus-within:opacity-100">
+      <div className="flex items-center gap-1 transition-opacity md:opacity-0 md:group-hover/history-row:opacity-100 md:focus-within:opacity-100">
         <button
           type="button"
           onClick={() => playNext(song)}
           title="Play next"
           aria-label={`Play ${song.title} next`}
-          className="grid h-7 w-7 place-items-center rounded-full text-muted transition-colors hover:bg-surface-hover hover:text-foreground"
+          className="grid h-8 w-8 place-items-center rounded-full text-muted transition-colors hover:bg-surface-hover hover:text-foreground"
         >
-          <ListPlus className="h-3.5 w-3.5" />
+          <ListPlus className="h-4 w-4" />
         </button>
         <button
           type="button"
           onClick={() => addToQueue(song)}
           title="Add to queue"
           aria-label={`Add ${song.title} to queue`}
-          className="grid h-7 w-7 place-items-center rounded-full text-muted transition-colors hover:bg-surface-hover hover:text-foreground"
+          className="grid h-8 w-8 place-items-center rounded-full text-muted transition-colors hover:bg-surface-hover hover:text-foreground"
         >
-          <span className="text-xs font-bold">+</span>
+          <span className="text-sm font-bold leading-none">+</span>
         </button>
       </div>
     </li>

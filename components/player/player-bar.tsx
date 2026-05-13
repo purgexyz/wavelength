@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import {
+  ChevronUp,
   ListMusic,
   Maximize2,
   Mic2,
@@ -39,11 +40,29 @@ export function PlayerBar() {
   const hasSong = currentIndex >= 0;
 
   return (
-    <footer className="shrink-0 border-t border-border bg-black px-3 py-2 sm:px-4 sm:py-3">
-      <div className="grid grid-cols-3 items-center gap-3">
+    <footer className="shrink-0 border-t border-border bg-black">
+      {/* Mobile progress sits flush to the top edge so it reads like a header.
+          Desktop hides this; the desktop layout has its own centered progress
+          inside the 3-col grid below. */}
+      <div className="px-3 pt-2 sm:hidden">
+        <ProgressBar compact />
+      </div>
+
+      <div className="grid grid-cols-[1fr_auto] items-center gap-2 px-3 py-2 sm:grid-cols-3 sm:gap-3 sm:px-4 sm:py-3">
+        {/* Song info — tap target to expand on mobile. */}
         <div className="flex min-w-0 flex-col gap-0.5">
-          <div className="flex min-w-0 items-center gap-3">
-            <SongInfo />
+          <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+            {hasSong ? (
+              <Link
+                href="/now-playing"
+                aria-label="Open fullscreen player"
+                className="flex min-w-0 flex-1 items-center gap-3 rounded-md py-0.5 transition-opacity active:opacity-70"
+              >
+                <SongInfo />
+              </Link>
+            ) : (
+              <SongInfo />
+            )}
             {currentSong && (
               <LikeButton
                 song={currentSong}
@@ -56,7 +75,8 @@ export function PlayerBar() {
           {currentSong && <LyricsTicker className="hidden pl-[68px] sm:block" />}
         </div>
 
-        <div className="flex flex-col items-center gap-1.5">
+        {/* Center transport — desktop only. Mobile uses the right column. */}
+        <div className="hidden flex-col items-center gap-1.5 sm:flex">
           <div className="flex items-center gap-2 sm:gap-3">
             <button
               type="button"
@@ -64,7 +84,7 @@ export function PlayerBar() {
               disabled={!hasSong}
               aria-label="Toggle shuffle"
               className={cn(
-                "hidden h-8 w-8 place-items-center rounded-full text-muted transition-colors hover:text-foreground disabled:opacity-50 sm:grid",
+                "grid h-8 w-8 place-items-center rounded-full text-muted transition-colors hover:text-foreground disabled:opacity-50",
                 shuffle && "text-accent",
               )}
             >
@@ -100,7 +120,7 @@ export function PlayerBar() {
               disabled={!hasSong}
               aria-label="Cycle repeat mode"
               className={cn(
-                "hidden h-8 w-8 place-items-center rounded-full text-muted transition-colors hover:text-foreground disabled:opacity-50 sm:grid",
+                "grid h-8 w-8 place-items-center rounded-full text-muted transition-colors hover:text-foreground disabled:opacity-50",
                 repeat !== "off" && "text-accent",
               )}
             >
@@ -111,19 +131,60 @@ export function PlayerBar() {
               )}
             </button>
           </div>
-          <div className="hidden w-full max-w-[600px] sm:block">
+          <div className="w-full max-w-[600px]">
             <ProgressBar />
           </div>
         </div>
 
-        <div className="hidden items-center justify-end gap-2 sm:flex">
+        {/* Right column. Mobile: prev/play/next + expand. Desktop: queue/lyrics/maximize/volume. */}
+        <div className="flex items-center justify-end gap-1 sm:gap-2">
+          {/* Mobile-only inline transport */}
+          <button
+            type="button"
+            onClick={previous}
+            disabled={!hasSong}
+            aria-label="Previous track"
+            className="grid h-10 w-10 place-items-center rounded-full text-foreground transition-colors active:bg-surface-hover disabled:opacity-40 sm:hidden"
+          >
+            <SkipBack className="h-5 w-5 fill-current" />
+          </button>
+          <div className="sm:hidden">
+            <PlayButton
+              playing={isPlaying}
+              onToggle={togglePlay}
+              filled
+              size="sm"
+            />
+          </div>
+          <button
+            type="button"
+            onClick={next}
+            disabled={!hasSong}
+            aria-label="Next track"
+            className="grid h-10 w-10 place-items-center rounded-full text-foreground transition-colors active:bg-surface-hover disabled:opacity-40 sm:hidden"
+          >
+            <SkipForward className="h-5 w-5 fill-current" />
+          </button>
+          <Link
+            href="/now-playing"
+            aria-label="Open fullscreen player"
+            title="Expand"
+            className={cn(
+              "grid h-10 w-10 place-items-center rounded-full text-muted transition-colors hover:bg-surface-hover hover:text-foreground active:bg-surface-hover sm:hidden",
+              !hasSong && "pointer-events-none opacity-40",
+            )}
+          >
+            <ChevronUp className="h-5 w-5" />
+          </Link>
+
+          {/* Desktop-only right cluster */}
           <Link
             href="/now-playing"
             onClick={openLyrics}
             aria-label="Open lyrics"
             title="Lyrics"
             className={cn(
-              "grid h-8 w-8 place-items-center rounded-full text-muted transition-colors hover:bg-surface-hover hover:text-foreground",
+              "hidden h-8 w-8 place-items-center rounded-full text-muted transition-colors hover:bg-surface-hover hover:text-foreground sm:grid",
               !hasSong && "pointer-events-none opacity-50",
             )}
           >
@@ -136,7 +197,7 @@ export function PlayerBar() {
             aria-pressed={queueOpen}
             title="Queue"
             className={cn(
-              "grid h-8 w-8 place-items-center rounded-full text-muted transition-colors hover:bg-surface-hover hover:text-foreground",
+              "hidden h-8 w-8 place-items-center rounded-full text-muted transition-colors hover:bg-surface-hover hover:text-foreground sm:grid",
               queueOpen && "text-accent",
             )}
           >
@@ -147,18 +208,16 @@ export function PlayerBar() {
             aria-label="Open fullscreen player"
             title="Fullscreen"
             className={cn(
-              "grid h-8 w-8 place-items-center rounded-full text-muted transition-colors hover:bg-surface-hover hover:text-foreground",
+              "hidden h-8 w-8 place-items-center rounded-full text-muted transition-colors hover:bg-surface-hover hover:text-foreground sm:grid",
               !hasSong && "pointer-events-none opacity-50",
             )}
           >
             <Maximize2 className="h-4 w-4" />
           </Link>
-          <VolumeSlider />
+          <div className="hidden sm:block">
+            <VolumeSlider />
+          </div>
         </div>
-      </div>
-
-      <div className="mt-2 sm:hidden">
-        <ProgressBar />
       </div>
     </footer>
   );

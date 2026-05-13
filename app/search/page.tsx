@@ -42,7 +42,11 @@ export default function SearchPage() {
           onChange={(e) => setQ(e.target.value)}
           placeholder="What do you want to listen to?"
           aria-label="Search"
-          className="w-full rounded-full border border-transparent bg-white py-3 pl-12 pr-12 text-sm text-black placeholder:text-zinc-500 outline-none transition-colors focus:border-accent"
+          className="w-full rounded-full border border-transparent bg-white py-3 pl-12 pr-12 text-base text-black placeholder:text-zinc-500 outline-none transition-colors focus:border-accent sm:text-sm"
+          autoComplete="off"
+          autoCorrect="off"
+          spellCheck={false}
+          enterKeyHint="search"
         />
         {showResults && results.loading && (
           <Loader2
