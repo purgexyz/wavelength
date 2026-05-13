@@ -1,0 +1,168 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0a0a0a;
+  --surface: #121212;
+  --surface-elevated: #181818;
+  --surface-hover: #1f1f1f;
+  --sidebar: #000000;
+  --foreground: #ffffff;
+  --muted: #a7a7a7;
+  --muted-strong: #b3b3b3;
+  --accent: #1db954;
+  --accent-hover: #1ed760;
+  --border: rgba(255, 255, 255, 0.08);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-surface-hover: var(--surface-hover);
+  --color-sidebar: var(--sidebar);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-strong: var(--muted-strong);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-border: var(--border);
+
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+}
+
+html,
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  font-feature-settings: "ss01", "cv11";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.font-display {
+  font-family: var(--font-display), var(--font-sans), system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+/* Scrollbar styling for that polished Spotify feel */
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.18);
+  background-clip: padding-box;
+  border: 2px solid transparent;
+}
+
+/* Equalizer animation for the now-playing indicator */
+@keyframes eq-bar {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+.eq-bar {
+  transform-origin: bottom;
+  animation: eq-bar 1s ease-in-out infinite;
+}
+
+/* Subtle gradient halo behind the now-playing area */
+@keyframes halo-shift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.55; }
+  50% { transform: translate3d(2%, -1%, 0) scale(1.05); opacity: 0.7; }
+}
+.halo {
+  animation: halo-shift 14s ease-in-out infinite;
+}
+
+/* Range input restyle (used by progress + volume) */
+input[type="range"].slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  background: transparent;
+  cursor: pointer;
+}
+input[type="range"].slider::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--foreground) var(--progress, 0%),
+    rgba(255, 255, 255, 0.18) var(--progress, 0%)
+  );
+}
+input[type="range"].slider::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+}
+input[type="range"].slider::-moz-range-progress {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--foreground);
+}
+input[type="range"].slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--foreground);
+  margin-top: -4px;
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+input[type="range"].slider::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--foreground);
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+input[type="range"].slider:hover::-webkit-slider-runnable-track {
+  background: linear-gradient(
+    to right,
+    var(--accent) var(--progress, 0%),
+    rgba(255, 255, 255, 0.18) var(--progress, 0%)
+  );
+}
+input[type="range"].slider:hover::-webkit-slider-thumb,
+input[type="range"].slider:focus::-webkit-slider-thumb {
+  opacity: 1;
+}
+input[type="range"].slider:hover::-moz-range-thumb,
+input[type="range"].slider:focus::-moz-range-thumb {
+  opacity: 1;
+}
+input[type="range"].slider:hover::-moz-range-progress {
+  background: var(--accent);
+}
+
+/* Smooth fade-in for hydrated content */
+@keyframes fade-up {
+  from { opacity: 0; transform: translate3d(0, 8px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+.fade-up {
+  animation: fade-up 420ms ease-out both;
+}
+
+/* Selection */
+::selection {
+  background: rgba(29, 185, 84, 0.4);
+  color: #fff;
+}
