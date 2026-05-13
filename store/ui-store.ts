@@ -7,6 +7,12 @@ type UIState = {
   openQueue: () => void;
   closeQueue: () => void;
   toggleQueue: () => void;
+
+  /** Whether the lyrics panel is shown on the now-playing page. */
+  lyricsOpen: boolean;
+  openLyrics: () => void;
+  closeLyrics: () => void;
+  toggleLyrics: () => void;
 };
 
 export const useUI = create<UIState>((set) => ({
@@ -14,4 +20,9 @@ export const useUI = create<UIState>((set) => ({
   openQueue: () => set({ queueOpen: true }),
   closeQueue: () => set({ queueOpen: false }),
   toggleQueue: () => set((s) => ({ queueOpen: !s.queueOpen })),
+
+  lyricsOpen: false,
+  openLyrics: () => set({ lyricsOpen: true }),
+  closeLyrics: () => set({ lyricsOpen: false }),
+  toggleLyrics: () => set((s) => ({ lyricsOpen: !s.lyricsOpen })),
 }));

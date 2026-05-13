@@ -8,7 +8,8 @@ import { QueuePanel } from "@/components/player/queue-panel";
 
 export function MainLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const fullscreen = pathname === "/now-playing";
+  const fullscreen =
+    pathname === "/now-playing" || pathname.startsWith("/song/");
 
   if (fullscreen) {
     // Render only the page contents; the now-playing view paints its own chrome.

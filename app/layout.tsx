@@ -19,7 +19,7 @@ const sans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Wavelength — a Spotify-style player",
+  title: "Noytify",
   description:
     "A simple Spotify-inspired music player built with Next.js, TypeScript, Tailwind, and Zustand, streaming from Audius.",
 };

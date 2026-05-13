@@ -28,13 +28,15 @@ export function Topbar() {
       </div>
       <div className="ml-auto flex items-center gap-3">
         <span className="hidden text-xs text-muted sm:inline">
-          Built with Next.js · mock data only
+          music site by{" "}
+          <span className="font-medium text-foreground">purgexyz</span>
         </span>
         <div
-          className="grid h-8 w-8 place-items-center rounded-full bg-surface-elevated text-xs font-semibold uppercase tracking-wider text-foreground"
-          aria-label="User"
+          className="grid h-8 w-8 place-items-center rounded-full bg-gradient-to-br from-accent to-emerald-700 text-[11px] font-bold uppercase tracking-wider text-black shadow-[0_4px_12px_-4px_rgba(29,185,84,0.6)]"
+          aria-label="purgexyz"
+          title="purgexyz"
         >
-          WV
+          PX
         </div>
       </div>
     </div>

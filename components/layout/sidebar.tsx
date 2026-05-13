@@ -31,7 +31,7 @@ export function Sidebar() {
             <Music2 className="h-4 w-4" />
           </span>
           <span className="font-display text-lg font-semibold tracking-tight">
-            Wavelength
+            Noytify
           </span>
         </Link>
         <ul className="flex flex-col gap-1">

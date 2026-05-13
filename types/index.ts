@@ -14,6 +14,12 @@ export type Song = {
   coverUrl?: string;
   /** Deterministic gradient stops used as artwork fallback. */
   colors: [string, string, string];
+  /**
+   * Pre-shipped lyrics that bypass the LRCLIB fetcher. Useful for tracks
+   * that aren't in the community catalog (school hymns, originals, etc.).
+   * Provide `plain`, `synced` (LRC format), or both.
+   */
+  staticLyrics?: { plain?: string; synced?: string };
 };
 
 export type Playlist = {

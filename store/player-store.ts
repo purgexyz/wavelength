@@ -326,7 +326,7 @@ export const usePlayer = create<PlayerState>()(
       _onEnded: () => get().next(),
     }),
     {
-      name: "wavelength-player",
+      name: "noytify-player",
       version: 1,
       storage: createJSONStorage(() => localStorage),
       skipHydration: true,

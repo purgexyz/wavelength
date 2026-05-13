@@ -1,4 +1,4 @@
-# Wavelength — a Spotify-style music player on the Audius API
+# Noytify — a Spotify-style music player on the Audius API
 
 A Spotify-inspired music player built with Next.js 16 (App Router),
 TypeScript, Tailwind v4, Zustand, and `lucide-react`. Streams real,
@@ -114,9 +114,9 @@ mount — no hydration mismatch.
 
 Persisted keys:
 
-- **`wavelength-player`**: queue, currentIndex, currentTime, history,
+- **`noytify-player`**: queue, currentIndex, currentTime, history,
   volume, muted, shuffle, repeat. **Not** isPlaying or duration.
-- **`wavelength-favorites`**: likedSongs (whole `Song` objects).
+- **`noytify-favorites`**: likedSongs (whole `Song` objects).
 
 To wipe state, run `localStorage.clear()` in DevTools.
 

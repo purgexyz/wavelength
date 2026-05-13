@@ -8,6 +8,7 @@ import { ErrorState } from "@/components/ui/error-state";
 import { useFetch } from "@/hooks/use-fetch";
 import { fetchMainstreamPicks, fetchUnderground } from "@/lib/audius";
 import { playlists } from "@/data/playlists";
+import { localSongs } from "@/data/local-songs";
 
 function useGreeting() {
   const hour = new Date().getHours();
@@ -45,13 +46,21 @@ export function HomeView() {
           {greeting}
         </p>
         <h1 className="mt-2 font-display text-4xl font-semibold tracking-tight sm:text-5xl">
-          Find your wavelength.
+          Find your sound.
         </h1>
         <p className="mt-2 max-w-xl text-sm text-muted">
           Live music streaming from the Audius network. Fully client-side, no
           accounts, no backend.
         </p>
       </header>
+
+      <Section title="Local releases" subtitle="Hosted right here in /public">
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
+          {localSongs.map((song) => (
+            <SongCard key={song.id} song={song} queue={localSongs} />
+          ))}
+        </div>
+      </Section>
 
       <Section title="Popular picks" subtitle="Mainstream artists, uploaded to Audius">
         {trending.loading && <CardGridSkeleton count={6} />}

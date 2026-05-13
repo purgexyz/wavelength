@@ -14,7 +14,7 @@ import { paletteFor } from "@/lib/colors";
  */
 
 const API = "https://discoveryprovider.audius.co/v1";
-const APP_NAME = "wavelength";
+const APP_NAME = "noytify";
 
 /** Best-quality artwork available, falling back through sizes. */
 function pickArtwork(track: AudiusTrack): string | undefined {

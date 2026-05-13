@@ -1,0 +1,16 @@
+# Netlify deployment config for Noytify (Next.js 16 + Turbopack).
+#
+# This file should sit at the repo root. The @netlify/plugin-nextjs plugin
+# adapts Next.js's `.next` output into Netlify Functions for SSR routes
+# (like /playlist/[id]) and static assets for the rest.
+
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  # Next.js 16 requires Node >= 20.19 or >= 22. Pin to the latest LTS.
+  NODE_VERSION = "22"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"

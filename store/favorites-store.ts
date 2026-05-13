@@ -27,7 +27,7 @@ export const useFavorites = create<FavoritesState>()(
       isLiked: (id) => get().likedSongs.some((s) => s.id === id),
     }),
     {
-      name: "wavelength-favorites",
+      name: "noytify-favorites",
       version: 1,
       storage: createJSONStorage(() => localStorage),
       skipHydration: true,
